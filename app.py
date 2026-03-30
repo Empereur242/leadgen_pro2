@@ -111,19 +111,19 @@ pages = {
     "💰 Revenus & IA":   "revenue",
 }
 
-st.markdown("""
-<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem">
-""", unsafe_allow_html=True)
-
 if "page" not in st.session_state:
     st.session_state.page = "dashboard"
 
-cols = st.columns(len(pages))
-for i, (label, key) in enumerate(pages.items()):
-    with cols[i]:
-        active = st.session_state.page == key
-        if st.button(label, key=f"nav_{key}", type="primary" if active else "secondary", use_container_width=True):
-            st.session_state.page = key; st.rerun()
+nav_choice = st.radio(
+    "", list(pages.keys()),
+    index=list(pages.values()).index(st.session_state.page),
+    horizontal=True,
+    label_visibility="collapsed",
+    key="main_nav"
+)
+if pages[nav_choice] != st.session_state.page:
+    st.session_state.page = pages[nav_choice]
+    st.rerun()
 
 st.markdown("<hr>", unsafe_allow_html=True)
 

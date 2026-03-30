@@ -1,0 +1,10 @@
+{
+  "Jason": {
+    "password_hash": "b964903c6bc8edf52d2b078709739995ea6f27c62354b45b1288ebe2b5639691",
+    "plan": "free",
+    "leads_used": 40,
+    "created_at": "2026-03-30",
+    "daily_goal": 50,
+    "monthly_goal": 1000
+  }
+}

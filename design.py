@@ -8,15 +8,18 @@ GLOBAL_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
 
 /* ── Reset & base ─────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
-html, body, [class*="css"] {
-  font-family: 'DM Sans', sans-serif;
-  background: #080C14;
-  color: #E8EAF0;
+.stApp {
+  font-family: 'DM Sans', sans-serif !important;
+  background-color: #080C14 !important;
+  color: #E8EAF0 !important;
 }
-.block-container { padding: 1.5rem 2rem 3rem !important; max-width: 1400px; }
-section[data-testid="stSidebar"] { background: #0D1120 !important; border-right: 1px solid #1E2540; }
-section[data-testid="stSidebar"] > div { padding-top: 1rem; }
+.stApp > header { background: transparent !important; }
+.main .block-container { padding: 1.5rem 2rem 3rem !important; max-width: 1400px !important; }
+section[data-testid="stSidebar"] { background-color: #0D1120 !important; border-right: 1px solid #1E2540 !important; }
+section[data-testid="stSidebar"] > div:first-child { padding-top: 1rem !important; }
+[data-testid="stAppViewContainer"] { background-color: #080C14 !important; }
+[data-testid="stHeader"] { background-color: transparent !important; }
+p, span, div, label { color: #E8EAF0; }
 
 /* ── Typography ──────────────────────────────────────────────── */
 h1,h2,h3 { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; }
@@ -29,7 +32,7 @@ h1,h2,h3 { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; }
   padding: 1.4rem 1.6rem;
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s, border-color 0.2s;
+
 }
 .metric-card:hover { transform: translateY(-2px); border-color: #2E4080; }
 .metric-card::before {
@@ -186,12 +189,7 @@ iframe[title="st.dataframe"] { background: #0D1120; }
 /* ── Divider ─────────────────────────────────────────────────── */
 hr { border: none; border-top: 1px solid #1E2A45; margin: 1.5rem 0; }
 
-/* ── Animations ──────────────────────────────────────────────── */
-@keyframes fadeInUp {
-  from { opacity:0; transform:translateY(12px); }
-  to   { opacity:1; transform:translateY(0); }
-}
-.fade-in { animation: fadeInUp 0.4s ease forwards; }
+
 </style>
 """
 
@@ -202,7 +200,7 @@ def metric_card(label, value, delta=None, delta_positive=True, accent="linear-gr
         arrow = "↑" if delta_positive else "↓"
         delta_html = f'<div class="metric-delta {cls}">{arrow} {delta}</div>'
     return f"""
-    <div class="metric-card fade-in" style="--accent:{accent}">
+    <div class="metric-card" style="--accent:{accent}">
       <div class="metric-label">{label}</div>
       <div class="metric-value">{value}</div>
       {delta_html}

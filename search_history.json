@@ -1,0 +1,26 @@
+[
+  {
+    "username": "Jason",
+    "query": "Restaurants paris",
+    "date": "2026-03-30",
+    "datetime": "2026-03-30 02:08",
+    "total": 20,
+    "with_email": 12,
+    "with_phone": 0,
+    "avg_score": 4.2,
+    "messages_sent": 0,
+    "exported_hubspot": 0
+  },
+  {
+    "username": "Jason",
+    "query": "Restaurants paris",
+    "date": "2026-03-30",
+    "datetime": "2026-03-30 02:09",
+    "total": 20,
+    "with_email": 12,
+    "with_phone": 0,
+    "avg_score": 3.6,
+    "messages_sent": 0,
+    "exported_hubspot": 0
+  }
+]
